@@ -200,21 +200,23 @@
 @media(max-width:600px){.refined-work,.refined-reviews{padding:70px 0}.refined-head{align-items:end;gap:12px}.refined-head .section-title{font-size:clamp(31px,8.6vw,42px)}.refined-arrow{width:39px;height:39px;font-size:19px}.refined-project-card{flex-basis:90%}.refined-review-card{flex-basis:90%;padding:23px}.refined-project-track,.refined-review-track{gap:12px}.refined-project-image{height:295px}.refined-project-copy{padding:20px 21px 22px;min-height:150px}.refined-project-bottom{align-items:start;flex-direction:column}.refined-review-summary{flex-wrap:wrap;row-gap:3px}}
 @media(prefers-reduced-motion:reduce){.refined-project-track,.refined-review-track{scroll-behavior:auto}.refined-project-image img{transition:none}}
 
-/* Founder profile: single portrait, responsive and uncropped. */
-.founder-grid{grid-template-columns:1fr}
-.founder-person{grid-template-columns:minmax(0,36%) minmax(0,1fr);min-height:0;max-width:1060px;margin-inline:auto;width:100%}
+/* Founder profile: independent, bounded portrait and copy columns. */
+.founder-grid{grid-template-columns:minmax(0,1fr)}
+.founder-person{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);grid-template-rows:auto;align-items:stretch;min-width:0;min-height:0;max-width:1060px;margin-inline:auto;width:100%;isolation:isolate}
 .founder-person:hover{transform:none}
-.founder-person .person-photo{min-height:0;aspect-ratio:1/1;background:#f8f8f8;align-self:stretch}
-.founder-person .person-photo img{position:static;width:100%;height:100%;object-fit:contain;object-position:center}
+.founder-person .person-photo{grid-column:1;grid-row:1;width:100%;max-width:100%;min-width:0;min-height:0;aspect-ratio:auto;align-self:stretch;display:flex;align-items:flex-end;justify-content:center;position:relative;overflow:hidden;background:#fafafa}
+.founder-person .person-photo img{display:block;position:static;inset:auto;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;flex:0 0 auto}
 .founder-person .person-photo:after{display:none}
-.founder-person .person-info{padding:clamp(24px,4.4vw,60px)}
+.founder-person .person-info{grid-column:2;grid-row:1;min-width:0;width:100%;max-width:100%;padding:clamp(24px,3.5vw,50px);overflow-wrap:anywhere;position:relative;z-index:1;background:#101a2b}
 .founder-person .person-info h3{font-size:clamp(26px,3.2vw,42px);line-height:1.15;margin:12px 0 17px}
 .founder-person .person-info p{font-size:15px;line-height:1.8;max-width:58ch;margin-bottom:23px}
-.founder-person .skills span{font-size:11px;padding:8px 12px}
-.founder-actions{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin-top:26px}
-.founder-link{color:#a8ccff;font-size:13px;font-weight:700;text-underline-offset:4px}
+.founder-person .skills span{font-size:11px;padding:8px 12px;max-width:100%}
+.founder-actions{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin-top:26px;min-width:0}
+.founder-actions .btn{max-width:100%;white-space:normal;text-align:center}
+.founder-link{color:#a8ccff;font-size:13px;font-weight:700;text-underline-offset:4px;max-width:100%}
 .founder-link:hover{text-decoration:underline}
-@media(max-width:700px){.founder-person{grid-template-columns:1fr;max-width:520px}.founder-person .person-photo{min-height:0;aspect-ratio:1/1}.founder-person .person-info{padding:26px}.founder-person .person-info p{font-size:14px}.founder-actions .btn{width:100%}}
+@media(max-width:940px){.founder-person{grid-template-columns:minmax(0,1fr);max-width:520px}.founder-person .person-photo{grid-column:1;grid-row:1}.founder-person .person-info{grid-column:1;grid-row:2;padding:26px}.founder-person .person-info p{font-size:14px}.founder-actions .btn{width:100%}}
+@media(max-width:360px){.founder-person .person-info{padding:20px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
