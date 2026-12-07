@@ -1,0 +1,24 @@
+/* SHIPO Studio — progressive motion, safe without JavaScript. */
+html.lenis, html.lenis body { height: auto; }
+html.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+.shipo-reading-progress { position: fixed; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg,#6f8cff,#68dce8); transform: scaleX(0); transform-origin: left; z-index: 40; pointer-events: none; }
+body:has(.marketing-hero) .shipo-reading-progress { background:linear-gradient(90deg,#7d8fff,#b8ceff); }
+body:has(.ai-hero) .shipo-reading-progress { background:linear-gradient(90deg,#40af86,#b8f0d5); }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .project img { transition: scale .65s cubic-bezier(.2,.7,.2,1); }
+  .project:hover img { scale: 1.035; }
+  .division, .app, .ai-service, .ai-cases article, .person { transition: translate .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .3s ease; }
+  .division:hover, .app:hover, .ai-service:hover, .ai-cases article:hover, .person:hover { translate: 0 -4px; }
+  .btn { transition: translate .25s ease, background-color .25s ease, color .25s ease, border-color .25s ease; }
+  .btn:hover { translate: 0 -2px; }
+  .textlink { text-underline-offset: 5px; transition: text-underline-offset .25s ease; }
+  .textlink:hover { text-underline-offset: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .shipo-reading-progress { display:none; }
+  .project img, .division, .app, .ai-service, .ai-cases article, .person, .btn, .textlink { transition:none !important; }
+}
