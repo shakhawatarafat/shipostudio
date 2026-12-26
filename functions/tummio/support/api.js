@@ -1,5 +1,5 @@
 const MAX_FILE=5*1024*1024, MAX_BODY=MAX_FILE+128*1024;
-const RECIPIENT='shahawatarafat@gmail.com';
+const RECIPIENT='shakhawatarafat@gmail.com';
 function response(status, data) {
  return new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 }
